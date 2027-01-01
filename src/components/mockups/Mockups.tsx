@@ -172,7 +172,7 @@ export function PrazosMock() {
   const rows = [
     { p: '0000001-00.2025.8.04.0001', t: 'TJAM', d: 'Intimação para manifestação', s: 'Venceu há 2 dias', tone: 'red' as const },
     { p: '0000002-00.2025.8.14.0001', t: 'TJPA', d: 'Sentença publicada', s: 'Vence em 2 dias úteis', tone: 'amber' as const },
-    { p: '0000003-00.2025.5.11.0001', t: 'TRT11', d: 'Designada audiência', s: 'Vence em 9 dias úteis', tone: 'blue' as const },
+    { p: '0000003-00.2025.4.05.0001', t: 'TRF5', d: 'Designada audiência', s: 'Vence em 9 dias úteis', tone: 'blue' as const },
     { p: '0000004-00.2025.4.01.0001', t: 'TRF1', d: 'Despacho', s: 'Tratado', tone: 'green' as const },
   ]
   return (

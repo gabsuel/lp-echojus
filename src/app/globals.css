@@ -144,3 +144,93 @@ em { font-style: normal; }
   .shine-text { animation: none; }
   .spot-card:hover { transform: none; }
 }
+
+/* ───────── LP v4: o disco do eco ───────── */
+.v4 {
+  --night: #081330;
+  --night-2: #0e1f49;
+  --ink: #0b1a3b;
+  --ink-2: #4a5a7d;
+  --echo: #3b82f6;
+  --echo-deep: #1d5fe0;
+  --ice: #dbe8ff;
+  --mist: #edf3fc;
+  --rule: #cfdcf0;
+  --R: clamp(430px, 62vw, 950px);
+  background: #fff;
+  color: var(--ink);
+}
+.v4 h1, .v4 h2, .v4 h3, .v4 .display {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.v4 h2 { font-size: clamp(2.1rem, 4vw, 3.4rem); line-height: 1.04; }
+.v4 section[id], .v4 [id='recursos'] { scroll-margin-top: 64px; }
+.v4 a:focus-visible, .v4 button:focus-visible {
+  outline: 2px solid var(--echo);
+  outline-offset: 3px;
+}
+
+.v4 .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 26px;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.v4 .btn-sm { min-height: 40px; padding: 0 16px; border-radius: 10px; font-size: 14px; }
+.v4 .btn-main { background: var(--echo-deep); color: #fff; }
+.v4 .btn-main:hover { background: #2f72f2; }
+.v4 .btn-white { background: #fff; color: var(--ink); }
+.v4 .btn-white:hover { background: var(--ice); }
+.v4 .btn-night { border: 1px solid rgba(219, 232, 255, 0.28); color: #fff; background: rgba(8, 19, 48, 0.55); }
+.v4 .btn-night:hover { border-color: rgba(219, 232, 255, 0.65); }
+.v4 .btn-line { border: 1px solid #9db2d6; color: var(--ink); }
+.v4 .btn-line:hover { border-color: var(--ink); }
+
+/* Borda luminosa do disco. A máscara apaga a luz longe do topo. */
+.horizon {
+  position: absolute;
+  left: 50%;
+  top: -300px;
+  width: calc(var(--R) * 2 + 600px);
+  height: calc(var(--R) * 2 + 600px);
+  margin-left: calc(var(--R) * -1 - 300px);
+  padding: 300px;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(circle calc(var(--R) * 1.15) at 50% 300px, #000 10%, rgba(0, 0, 0, 0.55) 50%, transparent 100%);
+  mask-image: radial-gradient(circle calc(var(--R) * 1.15) at 50% 300px, #000 10%, rgba(0, 0, 0, 0.55) 50%, transparent 100%);
+}
+.horizon > i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--night);
+  border: 2px solid #d9e8ff;
+  box-shadow:
+    0 0 14px 2px rgba(147, 197, 253, 0.9),
+    0 0 60px 10px rgba(59, 130, 246, 0.6),
+    0 0 170px 30px rgba(37, 99, 235, 0.38),
+    inset 0 0 30px 2px rgba(96, 165, 250, 0.55),
+    inset 0 0 190px 20px rgba(37, 99, 235, 0.42);
+}
+/* Ponto de luz no topo, onde fica a etapa ativa */
+.flare {
+  position: absolute;
+  left: 50%;
+  top: 1px;
+  width: 460px;
+  height: 90px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  background:
+    radial-gradient(50% 6% at 50% 50%, #fff, transparent),
+    radial-gradient(9% 45% at 50% 50%, rgba(255, 255, 255, 0.95), rgba(147, 197, 253, 0.5) 45%, transparent),
+    radial-gradient(50% 50% at 50% 50%, rgba(96, 165, 250, 0.5), transparent);
+}
